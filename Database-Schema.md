@@ -1,0 +1,1 @@
+This will be an image of the Schema.
