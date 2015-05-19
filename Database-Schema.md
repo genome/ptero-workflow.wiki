@@ -1,1 +1,1 @@
-![](https://cloud.githubusercontent.com/assets/650482/7600084/c1e62760-f8cd-11e4-9f62-c12daf62be04.png)
+![](http://genome.github.io/ptero/workflow-db-schema.png)
