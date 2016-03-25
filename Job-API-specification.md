@@ -8,16 +8,15 @@ A workflow compatible job service must present an HTTP web interface with the en
 
 ---
 
-#### Endpoint: /jobs/`jobId`
-##### PUT
-Here `jobId` is a string field containing url safe characters.  The job service **must** validate that the `jobId` field is unique.  The body of this request is specific to the job service, but **must** accept the following keys:
+##### PUT /jobs/'<jobId>'
+Here `<jobId>` is a string field containing url safe characters.  The job service **must** validate that the `<jobId>` field is unique.  The body of this request is specific to the job service, but **must** accept the following keys:
   * environment - This field is a [json object](http://www.json.org/) representing the environment in which the job will run.  For a job service like the [shell-command](http://github.com/genome/ptero-shell-command) service, it represents a POSIX environment, but that interpretation is not necessarily the only valid interpretation.  The workflow service injects into this json object, two values `PTERO_WORKFLOW_EXECUTION_URL` and `PTERO_WORKFLOW_SUBMIT_URL` the job service **may** use to query for inputs and set outputs, as well as launch further workflows.
   * webhooks - This field is a json object with keys representing states and values being a list of strings representing urls that will be `POST`ed.  The following webhooks **must** be allowed by the job service: `submitted`, `running`, `failed`, `succeeded`, and `errored`.  When these webhooks are fired is up to the service, however the job service is **expected** to eventually fire one of `failed`, `succeeded`, or `errored`.
 
 In practice, this endpoint is usually validated using [json schema](http://json-schema.org/), so for reference you might want to check out the [json schema for the shell-command service](https://github.com/genome/ptero-shell-command/blob/master/ptero_shell_command/api/v1/schemas/post_job.json) and the [json schema for the lsf service](https://github.com/genome/ptero-lsf/blob/master/ptero_lsf/api/v1/schemas/post_job.json).
 
-##### DELETE
-The job service **must** not use status code 404 to indicate that a `jobId` could not be found.  The workflow service is designed to [retry 404 responses](https://github.com/genome/ptero-common/blob/master/ptero_common/celery/http.py#L17).  A common alternative is to use status code 410 instead.  The choice to retry 404 responses was driven by deployment decisions (namely using Deis).
+##### DELETE /jobs/'<jobId>'
+The job service **must** not use status code 404 to indicate that a `<jobId>` could not be found.  The workflow service is designed to [retry 404 responses](https://github.com/genome/ptero-common/blob/master/ptero_common/celery/http.py#L17).  A common alternative is to use status code 410 instead.  The choice to retry 404 responses was driven by deployment decisions (namely using Deis).
 
-##### PATCH
-This endpoint **must** allow one to update the `status` field to the value `canceled`.  The service **should** do its best to ensure that jobs that are `canceled` are properly ended.
+##### PATCH /jobs/'<jobId>'
+The job service **must** not use status code 404 to indicate that a `<jobId>` could not be found (see DELETE).  This endpoint **must** allow one to update the `status` field to the value `canceled`.  The service **should** do its best to ensure that jobs that are `canceled` are properly ended.
