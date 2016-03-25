@@ -1,1 +1,0 @@
-![](http://genome.github.io/ptero/workflow-db-schema.png)
